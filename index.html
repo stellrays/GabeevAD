@@ -12,7 +12,6 @@
   <style>
     :root{--ink:#202a27;--muted:#697570;--green:#536d62;--green2:#3e584e;--pale:#e9eee9;--paper:#f8f9f6;--line:#dce3dd}
     *{box-sizing:border-box}
-    /* Убрано scroll-behavior:smooth, чтобы страница не прыгала при загрузке и кликах */
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
@@ -213,7 +212,7 @@
 
     const siteUrl = "https://stellrays.github.io"; 
 
-    // ВНИМАНИЕ: Текст заметки изменен на ваш запрос
+    // Добавлена ссылка на WhatsApp (замените номер, если он отличается от телефона)
     const vcard = `BEGIN:VCARD
 VERSION:3.0
 FN:Габеев Арсен Данилович
@@ -224,6 +223,7 @@ NOTE:Врач травматолог-ортопед и хирург, детск�
 URL;TYPE=Сайт:${siteUrl}
 URL;TYPE=Instagram:https://www.instagram.com/dr.gabeev_arsen
 URL;TYPE=MAX:https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A
+URL;TYPE=WhatsApp:https://wa.me/79188696635
 END:VCARD`;
 
     const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
