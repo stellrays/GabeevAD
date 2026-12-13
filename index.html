@@ -1,185 +1,234 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9eee9">
-  <meta name="description" content="Габеев Арсен Данилович — врач-травматолог-ортопед, детский и взрослый, хирург. Ставрополь.">
-  <title>Габеев Арсен Данилович — травматолог-ортопед</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#202a27;--muted:#697570;--green:#536d62;--green2:#3e584e;--pale:#e9eee9;--paper:#f8f9f6;--line:#dce3dd}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{padding:24px 0}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}
-    .mark{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:25px}
-    .navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px;font-weight:600}
-    .navphone{font-weight:800;font-size:14px}
-    .hero{background:var(--pale);border:1px solid var(--line);border-radius:34px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;overflow:hidden;position:relative}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green2);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:24px;height:1px;background:var(--green)}
-    h1{font-size:clamp(38px,5.4vw,66px);line-height:1.06;letter-spacing:-.065em;margin:20px 0 16px;max-width:620px}
-    .subtitle{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:540px;margin:0 0 28px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;font-weight:800;font-size:14px;transition:.2s}
-    .btn.primary{background:var(--green);color:white;box-shadow:0 8px 22px #536d6230}
-    .btn.primary:hover{background:var(--green2);transform:translateY(-2px)}
-    .btn.secondary{border:1px solid #bac7bf;background:#ffffffa8}
-    .portrait-wrap{display:flex;justify-content:center;position:relative}
-    .portrait-halo{width:min(390px,100%);aspect-ratio:1;border-radius:50%;padding:12px;background:linear-gradient(145deg,#fff,#cbd6ce);box-shadow:0 24px 60px #253c3022;position:relative}
-    .portrait-halo:before{content:"";position:absolute;inset:23px;border:1px solid #ffffffa8;border-radius:50%;z-index:1;pointer-events:none}
-    .portrait{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%;display:block}
-    .photo-note{position:absolute;bottom:10px;left:0;background:#fff;padding:13px 18px;border-radius:16px;box-shadow:0 10px 30px #1e30251c;font-size:12px;color:var(--muted)}
-    .photo-note strong{display:block;color:var(--ink);font-size:14px}
-    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 76px}
-    .trust article{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}
-    .trust strong{display:block;font-size:15px;margin-bottom:4px}
-    .trust span{font-size:12px;color:var(--muted)}
-    section{padding:0 0 76px}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
-    .kicker{color:var(--green);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
-    h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.05em;margin:8px 0 0}
-    .intro{max-width:430px;color:var(--muted);font-size:14px;margin:0}
-    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .card{background:white;border:1px solid var(--line);border-radius:22px;padding:24px}
-    .card .num{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.1em}
-    .card h3{font-size:18px;margin:10px 0}
-    .card p{color:var(--muted);font-size:13px;margin:0}
-    .about{display:grid;grid-template-columns:.75fr 1.25fr;gap:22px}
-    .about-lead{background:var(--green);color:white;border-radius:26px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:250px}
-    .about-lead .big{font-size:44px;font-weight:800;letter-spacing:-.06em;line-height:1}
-    .about-lead p{color:#e0e9e3;font-size:14px;margin:14px 0 0}
-    .timeline{background:white;border:1px solid var(--line);border-radius:26px;padding:28px}
-    .timeline-row{display:grid;grid-template-columns:100px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
-    .timeline-row:last-child{border:0}
-    .year{font-weight:800;color:var(--green)}
-    .timeline-row span:last-child{color:var(--muted)}
-    .education{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .edu{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}
-    .edu b{font-size:22px;color:var(--green)}
-    .edu p{font-size:13px;color:var(--muted);margin:8px 0 0}
-    .contact{background:#e9eee9;border:1px solid var(--line);border-radius:30px;padding:clamp(26px,5vw,48px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
-    .contact h2{max-width:540px}
-    .contact p{color:var(--muted);font-size:14px}
-    .contact-links{display:grid;gap:12px;margin-top:24px}
-    .contact-links a{font-weight:700}
-    .contact-links small{display:block;color:var(--muted);font-weight:500;font-size:11px}
-    footer{padding:28px 0 36px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
-    .disclaimer{max-width:650px}
-    @media(max-width:760px){
-      .navlinks{display:none}.navphone{font-size:12px}
-      .hero{grid-template-columns:1fr;text-align:center;padding:30px 22px;gap:30px}
-      .eyebrow{justify-content:center}h1{font-size:42px}.subtitle{margin-left:auto;margin-right:auto}
-      .actions{justify-content:center}.portrait-halo{width:min(300px,82vw)}
-      .photo-note{left:2%;bottom:0}
-      .trust{grid-template-columns:1fr;margin-bottom:58px}
-      .section-head{display:block}.intro{margin-top:14px}
-      .cards,.about,.education{grid-template-columns:1fr}
-      .about-lead{min-height:190px}
-      .contact{grid-template-columns:1fr}
-      footer{display:block}footer span{display:block;margin-top:8px}
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Доктор Габеев Арсен</title>
+    <style>
+        /* Базовые стили и цвета */
+        :root {
+            --primary: #5c1b23; /* Темно-бордовый цвет с вашего скриншота */
+            --bg: #f8f8f8;
+            --text: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent; /* Убирает синюю рамку при клике на телефоне */
+        }
+
+        /* Плавная прокрутка при клике на меню */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Отступ, чтобы шапка не перекрывала контент */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* Шапка с меню */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 15px 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* Контейнер для контента */
+        .container {
+            max-width: 800px;
+            margin: 80px auto 20px;
+            padding: 20px;
+        }
+
+        /* Блок с иконками */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .icon-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px; /* Увеличенный размер для мобилок */
+            height: 70px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            color: white;
+            transition: transform 0.2s, background-color 0.2s;
+            text-decoration: none;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.95); /* Эффект нажатия */
+        }
+
+        .icon-btn svg {
+            width: 35px;
+            height: 35px;
+        }
+
+        /* Кнопки */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:active {
+            background-color: #421319; /* Чуть темнее при нажатии */
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        /* Адаптивность для телефонов (делаем все крупнее) */
+        @media (max-width: 600px) {
+            nav a { font-size: 1.1rem; }
+            .icon-btn { width: 80px; height: 80px; }
+            .icon-btn svg { width: 40px; height: 40px; }
+            .btn { font-size: 1.3rem; padding: 20px; }
+            h1 { font-size: 2rem; text-align: center; }
+        }
+        
+        /* Скрытый iframe для скачивания vCard без перезагрузки страницы */
+        #vcard-frame { display: none; }
+    </style>
 </head>
 <body>
-<header class="wrap">
-  <nav class="nav">
-    <a class="brand" href="#top"><span class="mark">✚</span><span>АРСЕН ГАБЕЕВ</span></a>
-    <div class="navlinks"><a href="#specialization">Направления</a><a href="#about">О враче</a><a href="#education">Образование</a><a href="#contacts">Контакты</a></div>
-    <a class="navphone" href="tel:+79188696635">+7 918 869-66-35</a>
-  </nav>
-</header>
 
-<main class="wrap" id="top">
-  <div class="hero">
-    <div>
-      <div class="eyebrow">Травматология · Ортопедия · Хирургия</div>
-      <h1>Забота о движении и качестве жизни</h1>
-      <p class="subtitle">Габеев Арсен Данилович. Врач-травматолог-ортопед, детский и взрослый, хирург.</p>
-      <div class="actions">
-        <a class="btn primary" href="tel:+79188696635">Записаться на приём</a>
-        <a class="btn secondary" href="contact.vcf" download="Gabeev_Arsen.vcf">Сохранить контакт</a>
-      </div>
-    </div>
-    <div class="portrait-wrap">
-      <div class="portrait-halo"><img class="portrait" src="assets/arsen-gabeev.png" alt="Габеев Арсен Данилович"></div>
-      <div class="photo-note"><strong>Арсен Данилович Габеев</strong>Врач-травматолог-ортопед</div>
-    </div>
-  </div>
+    <!-- Меню с плавным скроллом -->
+    <header>
+        <nav>
+            <a href="#about">О враче</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
 
-  <div class="trust">
-    <article><strong>Дети и взрослые</strong><span>Консультация и лечение пациентов разных возрастов</span></article>
-    <article><strong>С 2015 года</strong><span>Опыт работы в травматологии и ортопедии</span></article>
-    <article><strong>Ставрополь</strong><span>Место работы и приёма уточняйте по телефону</span></article>
-  </div>
+    <div class="container">
+        <h1>Доктор Габеев Арсен</h1>
+        
+        <section id="about" style="margin-top: 30px;">
+            <p>Здесь будет ваш текст о враче, его квалификации и услугах. Текст автоматически подстраивается под экран телефона.</p>
+        </section>
 
-  <section id="specialization">
-    <div class="section-head">
-      <div><div class="kicker">Чем могу помочь</div><h2>Направления работы</h2></div>
-      <p class="intro">Хирургическое и консервативное лечение заболеваний и деформаций опорно-двигательного аппарата у детей и взрослых.</p>
-    </div>
-    <div class="cards">
-      <article class="card"><div class="num">01 / ДЕТСКАЯ ОРТОПЕДИЯ</div><h3>Детям</h3><p>ДЦП и коррекция контрактур; врождённая и приобретённая патология стоп, косолапость; дисплазия тазобедренных суставов; вальгусные и варусные деформации коленей и голеней; деформации позвоночника; артроскопия коленного сустава.</p></article>
-      <article class="card"><div class="num">02 / ВЗРОСЛАЯ ОРТОПЕДИЯ</div><h3>Взрослым</h3><p>Плоскостопие и подбор индивидуальных ортопедических стелек; хирургическое лечение hallux valgus; артрозы и последствия травм; лечебно-диагностические блокады; инъекционная терапия.</p></article>
-      <article class="card"><div class="num">03 / ДИАГНОСТИКА</div><h3>Диагностические методы</h3><p>Чтение и интерпретация рентгенограмм, КТ и МРТ. Проведение плантографии и подометрии.</p></article>
-      <article class="card"><div class="num">04 / ПОДХОД</div><h3>Индивидуальный план лечения</h3><p>Консервативные и хирургические методы подбираются с учётом диагноза, возраста и клинической ситуации.</p></article>
-    </div>
-  </section>
+        <!-- Иконки социальных сетей -->
+        <div class="social-icons">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/dr.gabeev_arsen" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+            </a>
 
-  <section id="about">
-    <div class="section-head">
-      <div><div class="kicker">Профессиональный путь</div><h2>Образование и опыт</h2></div>
-      <p class="intro">Профессиональная подготовка в педиатрии, детской хирургии, травматологии и ортопедии.</p>
-    </div>
-    <div class="about">
-      <div class="about-lead"><div><div class="big">2015</div><p>Начало работы в качестве травматолога-ортопеда</p></div><div style="font-size:12px;color:#e0e9e3">Габеев Арсен Данилович</div></div>
-      <div class="timeline">
-        <div class="timeline-row"><span class="year">2015–2022</span><span>Травмпункт, г. Ставрополь; городская детская клиническая поликлиника №2.</span></div>
-        <div class="timeline-row"><span class="year">2022–2024</span><span>Травматологическое отделение, травмоцентр 1 уровня, г. Ставрополь; клиника Марии Поповой.</span></div>
-        <div class="timeline-row"><span class="year">2024–2026</span><span>Лечебно-реабилитационный центр в д. Голубое, ФГБУ ФНКЦ медицинской реабилитации и курортологии ФМБА России.</span></div>
-      </div>
-    </div>
-  </section>
+            <!-- MAX (Стилизованная буква M) -->
+            <a href="https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A" target="_blank" rel="noopener" class="icon-btn" aria-label="MAX">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 16V8l8 6 8-6v8"/>
+                </svg>
+            </a>
 
-  <section id="education">
-    <div class="section-head"><div><div class="kicker">Подготовка специалиста</div><h2>Образование</h2></div></div>
-    <div class="education">
-      <article class="edu"><b>2011</b><p>Северо-Осетинская государственная медицинская академия. Специальность «Педиатрия».</p></article>
-      <article class="edu"><b>2013</b><p>Ставропольский государственный медицинский университет. Ординатура по детской хирургии.</p></article>
-      <article class="edu"><b>2015</b><p>Ставропольский государственный медицинский университет. Ординатура по травматологии и ортопедии.</p></article>
-    </div>
-  </section>
-
-  <section id="contacts">
-    <div class="contact">
-      <div>
-        <div class="kicker">Связаться с врачом</div>
-        <h2>Обсудим вашу ситуацию и подходящий формат консультации</h2>
-        <p>Позвоните или напишите на электронную почту, чтобы уточнить место и время приёма.</p>
-        <div class="contact-links">
-          <a href="tel:+79188696635">+7 918 869-66-35 <small>Телефон</small></a>
-          <a href="mailto:arsen.gabeev@mail.ru">arsen.gabeev@mail.ru <small>Электронная почта</small></a>
-          <a href="https://www.instagram.com/dr.gabeev_arsen" target="_blank" rel="noopener">Instagram <small>dr.gabeev_arsen</small></a>
-          <a href="https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A" target="_blank" rel="noopener">Max <small>Профиль врача</small></a>
-          <a href="https://yandex.ru/maps/?text=Ставрополь" target="_blank" rel="noopener">Ставрополь <small>Город</small></a>
+            <!-- Телефон -->
+            <a href="tel:+79999999999" class="icon-btn" aria-label="Позвонить">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                </svg>
+            </a>
         </div>
-      </div>
-      <div class="actions" style="align-self:end">
-        <a class="btn primary" href="tel:+79188696635">Позвонить</a>
-        <a class="btn secondary" href="contact.vcf" download="Gabeev_Arsen.vcf">Сохранить контакт</a>
-      </div>
+
+        <section id="contacts" class="btn-group">
+            <!-- Кнопка записи (без стрелки) -->
+            <a href="https://ваша-ссылка-на-запись.ру" class="btn">Записаться на приём</a>
+            
+            <!-- Кнопка позвонить (без стрелки) -->
+            <a href="tel:+79999999999" class="btn btn-outline">Позвонить</a>
+            
+            <!-- Кнопка сохранения контакта -->
+            <button onclick="saveContact()" class="btn btn-outline">Сохранить контакт</button>
+        </section>
     </div>
-  </section>
-</main>
-<footer class="wrap">
-  <div class="disclaimer">Информация на сайте носит ознакомительный характер и не заменяет очную консультацию врача. Тактика обследования и лечения определяется индивидуально.</div>
-  <span>© <span id="year">2026</span> Габеев Арсен Данилович</span>
-</footer>
+
+    <iframe id="vcard-frame"></iframe>
+
+    <script>
+        function saveContact() {
+            // Формируем vCard
+            const vcardData = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N:Габеев;Арсен;;;",
+                "FN:Доктор Габеев Арсен",
+                "TEL;TYPE=CELL,VOICE:+79999999999", // Замените на реальный номер
+                // В заметки записываем ТОЛЬКО ссылку на сайт, как вы просили
+                "NOTE:https://stellrays.github.io/GabeevAD/#contacts", 
+                "END:VCARD"
+            ].join("\r\n");
+
+            // Создаем Blob и скачиваем
+            const blob = new Blob([vcardData], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            
+            // Используем скрытый iframe или прямой линк для скачивания, чтобы страница не скроллилась вниз
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Gabeev_Arsen.vcf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
 </body>
 </html>
