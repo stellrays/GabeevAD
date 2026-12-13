@@ -23,7 +23,6 @@
     .mark{
       width:42px;height:42px;border-radius:14px;background:var(--green);
       display:grid;place-items:center;color:white;font-size:25px;
-      /* Если картинка не загрузится, останется зеленый фон и крестик */
       background-size: cover; background-position: center;
     }
     
@@ -130,13 +129,10 @@
 <header class="wrap">
   <nav class="nav">
     <a class="brand" href="#top">
-      <!-- ИКОНКА В ЛЕВОМ ВЕРХНЕМ УГЛУ -->
-      <!-- Чтобы поставить картинку, загрузите её в папку assets и раскомментируйте style ниже -->
       <span class="mark" style="background-image: url('assets/logo.png'); color: transparent;">✚</span>
       <span>АРСЕН ГАБЕЕВ</span>
     </a>
     <div class="navlinks"><a href="#specialization">Направления</a><a href="#about">О враче</a><a href="#education">Образование</a><a href="#contacts">Контакты</a></div>
-    <!-- Вместо телефона теперь кнопка сохранения контакта -->
     <button class="header-contact" id="headerSaveContactBtn">Сохранить контакт</button>
   </nav>
 </header>
@@ -148,7 +144,6 @@
       <h1>Забота о движении и качестве жизни</h1>
       <p class="subtitle">Габеев Арсен Данилович. Врач-травматолог-ортопед, детский и взрослый, хирург.</p>
       <div class="actions">
-        <!-- Ссылка на ProDoctorov -->
         <a class="btn primary" href="https://prodoctorov.ru/stavropol/vrach/293396-gabeev/" target="_blank">Записаться на приём</a>
         <button class="btn secondary" id="saveContactBtn">Сохранить контакт</button>
       </div>
@@ -162,7 +157,6 @@
   <div class="trust">
     <article><strong>Дети и взрослые</strong><span>Консультация и лечение пациентов разных возрастов</span></article>
     <article><strong>С 2015 года</strong><span>Опыт работы в травматологии и ортопедии</span></article>
-    <!-- Изменен город -->
     <article><strong>Ставрополь — Москва — Владикавказ</strong><span>Место работы и приёма уточняйте по телефону</span></article>
   </div>
 
@@ -212,12 +206,10 @@
         <div class="contact-links">
           <a href="tel:+79188696635">+7 918 869-66-35 <small>Телефон</small></a>
           <a href="mailto:arsen.gabeev@mail.ru">arsen.gabeev@mail.ru <small>Электронная почта</small></a>
-          <!-- Изменен город -->
           <a href="https://yandex.ru/maps/?text=Ставрополь" target="_blank" rel="noopener">Ставрополь — Москва — Владикавказ <small>География приёма</small></a>
         </div>
       </div>
       <div class="actions" style="align-self:end">
-        <!-- Вместо "Позвонить" теперь 2 кнопки мессенджеров -->
         <a class="btn primary" href="https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A" target="_blank">Написать MAX</a>
         <a class="btn secondary" href="https://wa.me/79188696635" target="_blank">Написать WhatsApp</a>
         <button class="btn secondary" id="saveContactBtn2" style="margin-top: 10px;">Сохранить контакт</button>
@@ -233,10 +225,12 @@
 <!-- СКРИПТ ДЛЯ ГЕНЕРАЦИИ КОНТАКТА (vCard) -->
 <script>
   function downloadVCard(e) {
-    if (e) e.preventDefault(); // Предотвращаем прыжок страницы
+    if (e) e.preventDefault();
 
-    const siteUrl = "https://stellrays.github.io"; 
+    // Изменена ссылка на сайт
+    const siteUrl = "https://stellrays.github.io/GabeevAD/#contacts"; 
 
+    // Убран WhatsApp из vCard
     const vcard = `BEGIN:VCARD
 VERSION:3.0
 FN:Габеев Арсен Данилович
@@ -247,7 +241,6 @@ NOTE:Врач травматолог-ортопед и хирург, детск�
 URL;TYPE=Сайт:${siteUrl}
 URL;TYPE=Instagram:https://www.instagram.com/dr.gabeev_arsen
 URL;TYPE=MAX:https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A
-URL;TYPE=WhatsApp:https://wa.me/79188696635
 END:VCARD`;
 
     const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
@@ -261,7 +254,6 @@ END:VCARD`;
     URL.revokeObjectURL(url);
   }
 
-  // Привязываем функцию ко всем кнопкам «Сохранить контакт» (в шапке, в герое и внизу)
   document.getElementById('headerSaveContactBtn').addEventListener('click', downloadVCard);
   document.getElementById('saveContactBtn').addEventListener('click', downloadVCard);
   document.getElementById('saveContactBtn2').addEventListener('click', downloadVCard);
