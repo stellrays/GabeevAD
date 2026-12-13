@@ -27,7 +27,6 @@
     
     .navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px;font-weight:600}
     
-    /* Кнопка в правом верхнем углу (теперь текст цвета green2) */
     .header-contact { 
       font-weight: 800; 
       font-size: 13px; 
@@ -52,7 +51,6 @@
     .btn.primary{background:var(--green);color:white;box-shadow:0 8px 22px #536d6230}
     .btn.primary:hover{background:var(--green2);transform:translateY(-2px)}
     
-    /* Кнопка "Сохранить контакт" (текст цвета green2) */
     .btn.secondary{border:1px solid #bac7bf;background:#ffffffa8;color: var(--green2); cursor:pointer}
     .btn.secondary:hover { background: #fff; }
 
@@ -98,7 +96,7 @@
     .contact-links a{font-weight:700}
     .contact-links small{display:block;color:var(--muted);font-weight:500;font-size:11px}
     
-    /* Новый блок с фото на фоне и кнопками поверх */
+    /* Блок с фото и кнопками в правом нижнем углу */
     .contact-right-block {
       position: relative;
       width: 260px;
@@ -115,18 +113,20 @@
       border: 5px solid white;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
+    /* Кнопки прижаты к правому нижнему углу блока */
     .contact-actions {
       position: absolute;
-      bottom: 10px;
-      right: -20px;
+      bottom: -15px; /* Немного выходят за пределы круга для красоты */
+      right: -15px;  /* Немного выходят за пределы круга справа */
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .contact-actions .btn {
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15); /* Добавим тень кнопкам, чтобы они читались на фото */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
       padding: 12px 20px;
       font-size: 13px;
+      border-radius: 12px; /* Чуть более квадратные для стиля */
     }
 
     footer{padding:28px 0 36px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
@@ -165,32 +165,30 @@
       .about-lead{min-height:190px; text-align: center;}
       
       .contact{grid-template-columns:1fr; text-align: center;}
-      .contact-links { justify-items: center; margin-bottom: 20px;}
+      .contact-links { justify-items: center; margin-bottom: 30px;}
       
-      /* Адаптация нового блока с фото на мобильных */
+      /* Перестройка блока с фото на мобильных */
       .contact-right-block {
         width: 100%;
-        max-width: 320px;
-        height: auto;
-        margin: 20px auto 0;
-        flex-direction: column;
+        max-width: 280px;
+        height: 280px;
+        margin: 0 auto;
+        position: relative;
       }
       .contact-photo-circle {
-        width: 220px;
-        height: 220px;
-        margin: 0 auto;
+        width: 100%;
+        height: 100%;
       }
       .contact-actions {
-        position: relative;
-        bottom: auto;
-        right: auto;
-        width: 100%;
-        margin-top: -30px; /* Наложение на фото */
-        align-items: center;
-        z-index: 2;
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: auto;
       }
       .contact-actions .btn {
-        width: 90%;
+        width: 100%;
+        font-size: 14px;
+        padding: 12px 18px;
       }
       
       footer{display:block; text-align: center; font-size: 12px;}footer span{display:block;margin-top:8px}
@@ -282,7 +280,7 @@
         </div>
       </div>
       
-      <!-- Фото в кругу на фоне и кнопки в правом нижнем углу -->
+      <!-- Блок: фото в кругу, кнопки строго в правом нижнем углу -->
       <div class="contact-right-block">
         <img src="assets/arsen-gabeev.png" alt="Габеев Арсен Данилович" class="contact-photo-circle">
         <div class="contact-actions">
