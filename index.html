@@ -54,42 +54,13 @@
     .btn.secondary{border:1px solid #bac7bf;background:#ffffffa8;color: var(--green2); cursor:pointer}
     .btn.secondary:hover { background: #fff; }
 
-    /* --- ИСПРАВЛЕННЫЙ БЛОК С ПОРТРЕТОМ --- */
-    .portrait-wrap{
-      display:flex;
-      flex-direction: column; /* Выстраиваем фото и текст друг под другом */
-      align-items: center;
-      justify-content: center;
-      position:relative;
-    }
-    .portrait-halo{
-      width:min(390px,100%);
-      aspect-ratio:1;
-      border-radius:50%;
-      padding:12px;
-      background:linear-gradient(145deg,#fff,#cbd6ce);
-      box-shadow:0 24px 60px #253c3022;
-      position:relative;
-    }
+    /* --- ВЕРХНИЙ БЛОК С ФОТО (как было изначально) --- */
+    .portrait-wrap{display:flex;justify-content:center;position:relative}
+    .portrait-halo{width:min(390px,100%);aspect-ratio:1;border-radius:50%;padding:12px;background:linear-gradient(145deg,#fff,#cbd6ce);box-shadow:0 24px 60px #253c3022;position:relative}
     .portrait-halo:before{content:"";position:absolute;inset:23px;border:1px solid #ffffffa8;border-radius:50%;z-index:1;pointer-events:none}
     .portrait{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%;display:block}
-    
-    /* Плашка с именем теперь под фото, а не поверх */
-    .photo-note{
-      background:#fff;
-      padding:13px 24px;
-      border-radius:16px;
-      box-shadow:0 10px 30px #1e30251c;
-      font-size:12px;
-      color:var(--muted);
-      text-align: center;
-      margin-top: 20px; /* Отступ от круга */
-      position: relative;
-      z-index: 10;
-      width: max-content;
-      max-width: 90%;
-    }
-    .photo-note strong{display:block;color:var(--ink);font-size:15px; margin-bottom: 2px;}
+    .photo-note{position:absolute;bottom:10px;left:0;background:#fff;padding:13px 18px;border-radius:16px;box-shadow:0 10px 30px #1e30251c;font-size:12px;color:var(--muted)}
+    .photo-note strong{display:block;color:var(--ink);font-size:14px}
 
     .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 76px}
     .trust article{background:white;border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -119,7 +90,7 @@
     .edu b{font-size:22px;color:var(--green)}
     .edu p{font-size:13px;color:var(--muted);margin:8px 0 0}
     
-    /* --- СЕКЦИЯ КОНТАКТОВ --- */
+    /* --- НИЖНИЙ БЛОК КОНТАКТОВ --- */
     .contact{background:#e9eee9;border:1px solid var(--line);border-radius:30px;padding:clamp(26px,5vw,48px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
     .contact h2{max-width:540px}
     .contact p{color:var(--muted);font-size:14px}
@@ -127,11 +98,11 @@
     .contact-links a{font-weight:700}
     .contact-links small{display:block;color:var(--muted);font-weight:500;font-size:11px}
     
-    /* Блок с фото и кнопками в правом нижнем углу */
+    /* Обертка для фото и кнопок */
     .contact-right-block {
       position: relative;
-      width: 260px;
-      height: 260px;
+      width: 280px; /* Фиксированная ширина для круга */
+      height: 280px; /* Фиксированная высота */
       display: flex;
       justify-content: center;
       align-items: center;
@@ -144,19 +115,21 @@
       border: 5px solid white;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
+    /* Кнопки строго в правом нижнем углу блока с отступами */
     .contact-actions {
       position: absolute;
-      bottom: -15px; 
-      right: -15px;  
+      bottom: 0; 
+      right: 0;  
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transform: translate(20px, 20px); /* Сдвиг за пределы круга (отступы) */
     }
     .contact-actions .btn {
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
       padding: 12px 20px;
       font-size: 13px;
-      border-radius: 12px;
+      border-radius: 12px; /* Более прямоугольные для аккуратности */
     }
 
     footer{padding:28px 0 36px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
@@ -177,7 +150,6 @@
       .actions .btn {width: 100%; font-size: 16px; padding: 18px 22px;}
       
       .portrait-halo{width:min(320px,90vw)}
-      .photo-note{margin-top: 15px;}
       
       .trust{grid-template-columns:1fr;margin-bottom:58px}
       .trust article { padding: 24px; text-align: center; }
@@ -197,19 +169,15 @@
       .contact{grid-template-columns:1fr; text-align: center;}
       .contact-links { justify-items: center; margin-bottom: 30px;}
       
+      /* На мобильных фото по центру, кнопки под ним */
       .contact-right-block {
         width: 100%;
         max-width: 280px;
         height: 280px;
         margin: 0 auto;
-        position: relative;
-      }
-      .contact-photo-circle {
-        width: 100%;
-        height: 100%;
       }
       .contact-actions {
-        position: absolute;
+        transform: none; /* Убираем сдвиг */
         bottom: 0;
         right: 0;
         width: auto;
@@ -248,13 +216,10 @@
       </div>
     </div>
     
+    <!-- Верхний блок с фото (вернул как было) -->
     <div class="portrait-wrap">
       <div class="portrait-halo"><img class="portrait" src="assets/arsen-gabeev.png" alt="Габеев Арсен Данилович"></div>
-      <!-- Плашка с текстом теперь идет следом за фото -->
-      <div class="photo-note">
-        <strong>Арсен Данилович Габеев</strong>
-        Врач-травматолог-ортопед
-      </div>
+      <div class="photo-note"><strong>Арсен Данилович Габеев</strong>Врач-травматолог-ортопед</div>
     </div>
   </div>
 
@@ -314,6 +279,7 @@
         </div>
       </div>
       
+      <!-- НИЖНИЙ БЛОК: Фото по центру, кнопки в правом нижнем углу -->
       <div class="contact-right-block">
         <img src="assets/arsen-gabeev.png" alt="Габеев Арсен Данилович" class="contact-photo-circle">
         <div class="contact-actions">
