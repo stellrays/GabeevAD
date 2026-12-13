@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <!-- Запрещаем зум на телефоне и делаем сайт на всю ширину экрана -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#e9eee9">
   <meta name="description" content="Габеев Арсен Данилович — врач-травматолог-ортопед, детский и взрослый, хирург. Ставрополь.">
@@ -10,13 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#202a27;--muted:#697570;--green:#536d62;--green2:#3e584e;--pale:#e9eee9;--paper:#f8f9f6;--line:#dce3dd}
+    :root{--ink:#202a27;--muted:#697570;--green:#536d62;--green2:#3e584e;--pale:#e9eee9;--paper:#f8f9f6;--line:#dce3dd;--burgundy:#721c24}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    html{
+      scroll-behavior:smooth; 
+      scroll-padding-top: 90px;
+    }
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{padding:24px 0;position:sticky;top:0;background:var(--paper);z-index:100}
+    header{padding:24px 0; position: sticky; top: 0; background: var(--paper); z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.03);}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}
     .mark{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:25px}
@@ -31,7 +35,14 @@
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;font-weight:800;font-size:14px;transition:.2s}
     .btn.primary{background:var(--green);color:white;box-shadow:0 8px 22px #536d6230}
     .btn.primary:hover{background:var(--green2);transform:translateY(-2px)}
-    .btn.secondary{border:1px solid #bac7bf;background:#ffffffa8}
+    .btn.secondary{border:1px solid #bac7bf;background:#ffffffa8;cursor:pointer}
+    
+    /* Блок соцсетей (Инстаграм и МАКС) */
+    .socials { display: flex; gap: 12px; margin-top: 20px; justify-content: flex-start; }
+    .social-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--burgundy); color: white; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+    .social-btn:hover { transform: scale(1.1); }
+    .social-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
     .portrait-wrap{display:flex;justify-content:center;position:relative}
     .portrait-halo{width:min(390px,100%);aspect-ratio:1;border-radius:50%;padding:12px;background:linear-gradient(145deg,#fff,#cbd6ce);box-shadow:0 24px 60px #253c3022;position:relative}
     .portrait-halo:before{content:"";position:absolute;inset:23px;border:1px solid #ffffffa8;border-radius:50%;z-index:1;pointer-events:none}
@@ -73,87 +84,46 @@
     .contact-links small{display:block;color:var(--muted);font-weight:500;font-size:11px}
     footer{padding:28px 0 36px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
     .disclaimer{max-width:650px}
-
-    /* =========================================
-       МОБИЛЬНАЯ АДАПТАЦИЯ (Крупный текст и кнопки)
-       ========================================= */
-    @media(max-width:760px){
-      /* Основной текст сайта делаем крупнее */
-      body{ font-size: 17px; line-height: 1.65; }
+    
+    /* --- УЛУЧШЕННАЯ МОБИЛЬНАЯ ВЕРСИЯ --- */
+    @media(max-width:768px){
+      .wrap { width: calc(100% - 24px); } /* Меньше отступы по краям */
+      .navlinks{display:none}.navphone{font-size:14px}
+      .hero{grid-template-columns:1fr;text-align:center;padding:32px 20px;gap:30px}
+      .eyebrow{justify-content:center}
+      h1{font-size:38px; line-height: 1.1;} /* Крупный заголовок */
+      .subtitle{font-size: 16px; margin-left:auto;margin-right:auto}
       
-      /* Увеличиваем боковые отступы */
-      .wrap{ width: calc(100% - 32px); }
-
-      /* Шапка: увеличиваем шрифты */
-      header { padding: 16px 0; }
-      .brand span { font-size: 16px; }
-      .navphone { font-size: 15px; }
-      .navlinks { display: none; }
-      .mark { width: 38px; height: 38px; font-size: 22px; }
-
-      /* Главный экран (Hero) */
-      .hero { grid-template-columns: 1fr; text-align: center; padding: 32px 20px; gap: 32px; }
-      .eyebrow { justify-content: center; font-size: 13px; }
-      h1 { font-size: 38px; line-height: 1.15; margin: 16px 0; }
-      .subtitle { font-size: 18px; margin-left: auto; margin-right: auto; }
+      .actions{justify-content:center; flex-direction: column;} 
+      .actions .btn {width: 100%; font-size: 16px; padding: 18px 22px;} /* Увеличенные кнопки */
       
-      /* Кнопки: на всю ширину и крупные */
-      .actions { flex-direction: column; width: 100%; gap: 12px; }
-      .actions .btn { width: 100%; padding: 18px 20px; font-size: 16px; }
-      
-      /* Фото */
-      .portrait-halo { width: min(280px, 80vw); }
-      .photo-note { left: 0; right: 0; margin: 0 auto; width: max-content; bottom: -15px; }
-      .photo-note strong { font-size: 15px; }
-      .photo-note span { font-size: 13px; }
+      .socials { justify-content: center; margin-top: 24px; }
+      .social-btn { width: 50px; height: 50px; }
+      .social-btn svg { width: 26px; height: 26px; }
 
-      /* Блок "Дети и взрослые" (Trust) */
-      .trust { grid-template-columns: 1fr; margin: 40px 0 50px; gap: 12px; }
-      .trust article { padding: 24px; text-align: center; }
+      .portrait-halo{width:min(320px,90vw)}
+      .photo-note{left:50%; transform: translateX(-50%); bottom:-15px; width: max-content;} /* Центрируем плашку с именем */
+      
+      .trust{grid-template-columns:1fr;margin-bottom:58px}
+      .trust article { padding: 24px; text-align: center; } /* Крупнее карточки */
       .trust strong { font-size: 18px; }
-      .trust span { font-size: 15px; }
-
-      /* Заголовки секций */
-      .section-head { display: block; margin-bottom: 24px; text-align: center; }
-      .kicker { font-size: 13px; }
-      h2 { font-size: 32px; margin-bottom: 12px; }
-      .intro { font-size: 16px; margin-top: 10px; text-align: left; }
-
-      /* Карточки направлений */
-      .cards { grid-template-columns: 1fr; gap: 16px; }
-      .card { padding: 24px; }
-      .card .num { font-size: 14px; }
-      .card h3 { font-size: 22px; margin: 10px 0; }
-      .card p { font-size: 16px; }
-
-      /* Блок Опыта и Образования */
-      .about { grid-template-columns: 1fr; gap: 16px; }
-      .about-lead { min-height: 220px; padding: 30px; }
-      .about-lead .big { font-size: 52px; }
-      .about-lead p { font-size: 16px; }
+      .trust span { font-size: 14px; }
       
-      .timeline { padding: 24px; }
-      .timeline-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; font-size: 16px; }
-      .year { font-size: 18px; }
+      .section-head{display:block; text-align: center;}
+      .intro{margin-top:14px; font-size: 15px;}
       
-      .education { grid-template-columns: 1fr; gap: 16px; }
-      .edu { padding: 24px; }
-      .edu b { font-size: 26px; }
-      .edu p { font-size: 16px; }
-
-      /* Блок контактов внизу */
-      .contact { grid-template-columns: 1fr; padding: 30px 20px; gap: 24px; text-align: center; }
-      .contact .kicker { display: block; margin-bottom: 10px; }
-      .contact h2 { font-size: 28px; }
-      .contact p { font-size: 16px; }
-      .contact-links { text-align: left; margin-top: 20px; gap: 16px; }
-      .contact-links a { font-size: 18px; }
-      .contact-links small { font-size: 13px; margin-top: 2px; }
-      .contact .actions { align-self: stretch; }
-
-      /* Подвал */
-      footer { display: block; text-align: center; font-size: 13px; padding-bottom: 40px; }
-      .disclaimer { margin-bottom: 16px; }
+      .cards,.about,.education{grid-template-columns:1fr}
+      .card { padding: 24px; text-align: center; }
+      .card h3 { font-size: 22px; }
+      .card p { font-size: 15px; }
+      
+      .about-lead{min-height:190px; text-align: center;}
+      
+      .contact{grid-template-columns:1fr; text-align: center;}
+      .contact-links { justify-items: center; margin-bottom: 20px;}
+      .contact .actions {align-items: stretch;} 
+      
+      footer{display:block; text-align: center; font-size: 12px;}footer span{display:block;margin-top:8px}
     }
   </style>
 </head>
@@ -174,7 +144,18 @@
       <p class="subtitle">Габеев Арсен Данилович. Врач-травматолог-ортопед, детский и взрослый, хирург.</p>
       <div class="actions">
         <a class="btn primary" href="tel:+79188696635">Записаться на приём</a>
-        <a class="btn secondary" href="contact.vcf" download="Gabeev_Arsen.vcf">Сохранить контакт</a>
+        <!-- Кнопка теперь вызывает JS-скрипт для сохранения контакта -->
+        <button class="btn secondary" id="saveContactBtn">Сохранить контакт</button>
+      </div>
+      
+      <!-- Иконки соцсетей -->
+      <div class="socials">
+        <a href="https://www.instagram.com/dr.gabeev_arsen" target="_blank" class="social-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a href="https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A" target="_blank" class="social-btn" aria-label="MAX">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 5.523 4.477 10 10 10s10-4.477 10-10c0-5.523-4.477-10-10-10zm4.5 13.5c0 .828-.672 1.5-1.5 1.5h-6c-.828 0-1.5-.672-1.5-1.5v-7c0-.828.672-1.5 1.5-1.5h6c.828 0 1.5.672 1.5 1.5v7zM11 9.5L8 12l3 2.5v-5z"/></svg>
+        </a>
       </div>
     </div>
     <div class="portrait-wrap">
@@ -189,6 +170,7 @@
     <article><strong>Ставрополь</strong><span>Место работы и приёма уточняйте по телефону</span></article>
   </div>
 
+  <!-- ... остальные секции остались без изменений ... -->
   <section id="specialization">
     <div class="section-head">
       <div><div class="kicker">Чем могу помочь</div><h2>Направления работы</h2></div>
@@ -208,7 +190,7 @@
       <p class="intro">Профессиональная подготовка в педиатрии, детской хирургии, травматологии и ортопедии.</p>
     </div>
     <div class="about">
-      <div class="about-lead"><div><div class="big">2015</div><p>Начало работы в качестве травматолога-ортопеда</p></div><div style="font-size:14px;color:#e0e9e3">Габеев Арсен Данилович</div></div>
+      <div class="about-lead"><div><div class="big">2015</div><p>Начало работы в качестве травматолога-ортопеда</p></div><div style="font-size:12px;color:#e0e9e3">Габеев Арсен Данилович</div></div>
       <div class="timeline">
         <div class="timeline-row"><span class="year">2015–2022</span><span>Травмпункт, г. Ставрополь; городская детская клиническая поликлиника №2.</span></div>
         <div class="timeline-row"><span class="year">2022–2024</span><span>Травматологическое отделение, травмоцентр 1 уровня, г. Ставрополь; клиника Марии Поповой.</span></div>
@@ -240,7 +222,8 @@
       </div>
       <div class="actions" style="align-self:end">
         <a class="btn primary" href="tel:+79188696635">Позвонить</a>
-        <a class="btn secondary" href="contact.vcf" download="Gabeev_Arsen.vcf">Сохранить контакт</a>
+        <!-- Кнопка теперь вызывает JS-скрипт для сохранения контакта -->
+        <button class="btn secondary" id="saveContactBtn2">Сохранить контакт</button>
       </div>
     </div>
   </section>
@@ -249,5 +232,32 @@
   <div class="disclaimer">Информация на сайте носит ознакомительный характер и не заменяет очную консультацию врача. Тактика обследования и лечения определяется индивидуально.</div>
   <span>© <span id="year">2026</span> Габеев Арсен Данилович</span>
 </footer>
+
+<!-- СКРИПТ ДЛЯ ГЕНЕРАЦИИ КОНТАКТА (vCard) -->
+<script>
+  function downloadVCard() {
+    const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:Габеев Арсен Данилович
+N:Габеев;Арсен;Данилович;;
+TEL;TYPE=CELL:+79188696635
+NOTE:Врач травматолог-ортопед. Instagram: https://www.instagram.com/dr.gabeev_arsen | MAX: https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A
+END:VCARD`;
+
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Gabeev_Arsen.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Привязываем функцию к обеим кнопкам
+  document.getElementById('saveContactBtn').addEventListener('click', downloadVCard);
+  document.getElementById('saveContactBtn2').addEventListener('click', downloadVCard);
+</script>
 </body>
 </html>
