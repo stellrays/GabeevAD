@@ -104,38 +104,36 @@
     .contact-links a{font-weight:700}
     .contact-links small{display:block;color:var(--muted);font-weight:500;font-size:11px}
     
-    /* Фото на фоне, кнопки поверх */
+    /* Контейнер для правой части (фото + кнопки) */
     .contact-right-block {
-      position: relative;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
+
     .contact-photo-circle {
-      width: 100%;
-      height: 100%;
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
       object-fit: cover;
       border: 6px solid white;
       box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      flex-shrink: 0;
     }
     
-    /* Кнопки в строку справа поверх фото */
+    /* Кнопки справа от фото */
     .contact-actions {
-      position: absolute;
-      top: 50%;
-      right: -60px;
-      transform: translateY(-50%);
       display: flex;
-      flex-direction: column; /* На десктопе друг под другом */
+      flex-direction: column;
       gap: 12px;
     }
+    
     .contact-actions .btn {
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25); 
-      padding: 14px 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+      padding: 12px 20px;
       font-size: 13px;
       border-radius: 12px;
+      width: 100%;
     }
 
     footer{padding:28px 0 36px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:20px}
@@ -175,31 +173,30 @@
       .contact{grid-template-columns:1fr; text-align: center; gap: 30px;}
       .contact-links { justify-items: center; margin-bottom: 10px;}
       
-      /* На мобильных фото чуть меньше */
+      /* Перестройка правого блока на мобильных */
       .contact-right-block {
-        width: 280px;
-        height: 280px;
-        margin: 0 auto;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+      }
+      .contact-photo-circle {
+        width: 240px;
+        height: 240px;
       }
       
-      /* Кнопки строго в строку перед фото (внизу) */
+      /* Кнопки в строку под фото */
       .contact-actions {
-        position: relative;
-        top: auto;
-        right: auto;
-        transform: none;
-        flex-direction: row; /* В строку! */
+        flex-direction: row;
         justify-content: center;
-        flex-wrap: wrap;
-        margin-top: 20px;
         width: 100%;
-        gap: 10px;
+        flex-wrap: wrap;
       }
       .contact-actions .btn {
         flex: 1;
-        font-size: 14px;
-        padding: 12px 16px;
+        width: auto;
         min-width: 130px;
+        font-size: 14px;
+        padding: 14px 16px;
       }
       
       footer{display:block; text-align: center; font-size: 12px;}footer span{display:block;margin-top:8px}
