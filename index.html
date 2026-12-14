@@ -33,10 +33,21 @@
     .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}
     
+    /* Квадрат с эмблемой в левом верхнем углу */
     .mark{
-      width:42px;height:42px;border-radius:14px;background:var(--blue);
-      display:grid;place-items:center;color:white;font-size:25px;
-      background-size: cover; background-position: center;
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background-color:var(--blue);
+      background-image:url('assets/emblema.png');
+      background-size:cover; /* Если логотип с прозрачностью, можно поменять на contain */
+      background-position:center;
+      background-repeat:no-repeat;
+      display:grid;
+      place-items:center;
+      color:white;
+      font-size:25px;
+      flex-shrink:0;
     }
     
     .navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px;font-weight:600}
@@ -216,7 +227,7 @@
 <header class="wrap">
   <nav class="nav">
     <a class="brand" href="#top">
-      <span class="mark" style="background-image: url('assets/logo.png'); color: transparent;">✚</span>
+      <span class="mark" aria-label="Логотип"></span>
       <span>АРСЕН ГАБЕЕВ</span>
     </a>
     <div class="navlinks"><a href="#specialization">Направления</a><a href="#about">О враче</a><a href="#education">Образование</a><a href="#contacts">Контакты</a></div>
