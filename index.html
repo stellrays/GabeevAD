@@ -32,7 +32,7 @@
       --glass-border: rgba(255, 255, 255, 0.55);
       --glass-shadow: 0 8px 32px rgba(16, 42, 58, 0.08);
       --glass-blur: blur(16px) saturate(140%);
-      --header-bg: rgba(245, 249, 252, 0.75);
+      --header-bg: rgba(245, 249, 252, 0.72);
     }
 
     @media (prefers-color-scheme: dark){
@@ -88,7 +88,7 @@
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 
-    /* Шапка без четкой нижней границы */
+    /* Полноширинная стеклянная шапка */
     header{
       padding:18px 0;
       position:sticky;
@@ -97,8 +97,8 @@
       background: var(--header-bg);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
-      border-bottom: 1px solid transparent; /* убрана четкая линия */
-      box-shadow: 0 4px 20px rgba(16,42,58,0.04); /* мягкая тень вместо границы */
+      border-bottom: none;
+      box-shadow: 0 6px 24px rgba(16,42,58,0.06);
     }
     .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
     .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em}
@@ -195,12 +195,12 @@
       width:min(390px,100%);
       aspect-ratio:1;
       border-radius:50%;
-      padding:0; /* убран внутренний отступ, создававший ободок */
+      padding:0;
       background:transparent;
       box-shadow:0 24px 60px var(--shadow);
       position:relative;
     }
-    .portrait-halo:before{ display:none; } /* убран белый круглый контур */
+    .portrait-halo:before{ display:none; }
     .portrait{width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:50%;display:block}
     .photo-note{
       position:absolute;bottom:10px;left:0;background:var(--glass-bg);
@@ -374,8 +374,8 @@
   </style>
 </head>
 <body>
-<header class="wrap">
-  <nav class="nav">
+<header>
+  <nav class="nav wrap">
     <a class="brand" href="#top">
       <span class="mark" aria-label="Логотип"></span>
       <span>АРСЕН ГАБЕЕВ</span>
