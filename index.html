@@ -104,7 +104,6 @@
     .contact-links a{font-weight:700; word-break: break-word;}
     .contact-links small{display:block;color:var(--muted);font-weight:500;font-size:11px}
     
-    /* Контейнер для правой части (фото + кнопки) */
     .contact-right-block {
       display: flex;
       align-items: center;
@@ -121,7 +120,6 @@
       flex-shrink: 0;
     }
     
-    /* Кнопки справа от фото */
     .contact-actions {
       display: flex;
       flex-direction: column;
@@ -145,15 +143,16 @@
       .navlinks{display:none}
       .header-contact { font-size: 12px; padding: 8px 14px; }
       
-      .hero{grid-template-columns:1fr;text-align:center;padding:32px 20px;gap:40px}
-      .eyebrow{justify-content:center}
-      h1{font-size:38px; line-height: 1.1;}
-      .subtitle{font-size: 16px; margin-left:auto;margin-right:auto}
+      /* Исправление выезда в первом блоке */
+      .hero{grid-template-columns:1fr;text-align:center;padding:28px 14px;gap:30px; overflow: hidden;}
+      .eyebrow{justify-content:center; font-size: 11px;}
+      h1{font-size:32px; line-height: 1.1; margin: 15px 0;}
+      .subtitle{font-size: 15px; margin-left:auto;margin-right:auto; padding: 0 5px;}
       
-      .actions{justify-content:center; flex-direction: column;} 
-      .actions .btn {width: 100%; font-size: 16px; padding: 18px 22px;}
+      .actions{justify-content:center; flex-direction: column; width: 100%;} 
+      .actions .btn {width: 100%; font-size: 15px; padding: 16px 18px; white-space: normal;}
       
-      .portrait-halo{width:min(320px,90vw)}
+      .portrait-halo{width:min(280px,90vw)}
       
       .trust{grid-template-columns:1fr;margin-bottom:58px}
       .trust article { padding: 24px; text-align: center; }
@@ -173,7 +172,6 @@
       .contact{grid-template-columns:1fr; text-align: center; gap: 30px; padding: 24px 16px;}
       .contact-links { justify-items: center; margin-bottom: 10px;}
       
-      /* Перестройка правого блока на мобильных */
       .contact-right-block {
         flex-direction: column;
         gap: 20px;
@@ -185,22 +183,22 @@
         height: 220px;
       }
       
-      /* Кнопки в строку под фото */
       .contact-actions {
         flex-direction: row;
         justify-content: center;
         width: 100%;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 10px;
       }
       .contact-actions .btn {
-        flex: 1 1 130px;
-        width: auto;
+        flex: 1;
+        width: 50%;
         min-width: 0;
         font-size: 13px;
-        padding: 13px 10px;
+        padding: 12px 8px;
         text-align: center;
-        white-space: normal;
+        white-space: normal; /* Разрешаем перенос текста на 2 строки */
+        line-height: 1.2;
       }
       
       footer{display:block; text-align: center; font-size: 12px;}footer span{display:block;margin-top:8px}
@@ -288,14 +286,14 @@
         <p>Позвоните или напишите на электронную почту, чтобы уточнить место и время приёма.</p>
         <div class="contact-links">
           <a href="tel:+79188696635">+7 918 869-66-35 <small>Телефон</small></a>
-          <!-- Новая почта на сайте -->
           <a href="mailto:arsen.gabeev1988@yandex.ru">arsen.gabeev1988@yandex.ru <small>Электронная почта</small></a>
           <a href="https://yandex.ru/maps/?text=Ставрополь" target="_blank" rel="noopener">Ставрополь — Москва — Владикавказ <small>География приёма</small></a>
         </div>
       </div>
       
       <div class="contact-right-block">
-        <img src="assets/arsen-gabeev.png" alt="Габеев Арсен Данилович" class="contact-photo-circle">
+        <!-- Заменено фото внизу на arsen-gabeev2.png -->
+        <img src="assets/arsen-gabeev2.png" alt="Габеев Арсен Данилович" class="contact-photo-circle">
         <div class="contact-actions">
           <a class="btn primary" href="https://max.ru/u/f9LHodD0cOI_EuMFoRdfI80i57w1RCxq8Ou6gPxAAqCRxmJFlClsM3qcU_A" target="_blank">Написать MAX</a>
           <a class="btn secondary" href="https://wa.me/79188696635" target="_blank">Написать WhatsApp</a>
