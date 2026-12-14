@@ -33,6 +33,13 @@
       --glass-shadow: 0 8px 32px rgba(16, 42, 58, 0.08);
       --glass-blur: blur(16px) saturate(140%);
       --header-bg: rgba(245, 249, 252, 0.72);
+
+      --hbtn-bg: rgba(255,255,255,0.35);
+      --hbtn-border: var(--blue);
+      --hbtn-color: var(--blue2);
+      --hbtn-hover-bg: var(--blue);
+      --hbtn-hover-color: var(--white);
+      --hbtn-shadow: none;
     }
 
     @media (prefers-color-scheme: dark){
@@ -57,9 +64,16 @@
         --glass-border: rgba(90, 167, 209, 0.22);
         --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
         --header-bg: rgba(13, 27, 36, 0.75);
+
+        /* Тёмная кнопка в шапке */
+        --hbtn-bg: rgba(90, 167, 209, 0.10);
+        --hbtn-border: rgba(90, 167, 209, 0.55);
+        --hbtn-color: #c8e7fb;
+        --hbtn-hover-bg: #5aa7d1;
+        --hbtn-hover-color: #08141c;
+        --hbtn-shadow: 0 4px 18px rgba(90,167,209,0.25);
       }
       .btn.primary{ color:#08141c; }
-      .header-contact:hover{ color:#08141c; }
       .about-lead{ color:#08141c; }
       .about-lead p{ color:#0a1a24; }
       .about-lead div[style]{ color:#0a1a24 !important; }
@@ -88,7 +102,6 @@
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
 
-    /* Полноширинная стеклянная шапка */
     header{
       padding:18px 0;
       position:sticky;
@@ -128,15 +141,20 @@
       font-weight:800; 
       font-size:13px; 
       padding:10px 18px; 
-      border:1px solid var(--blue); 
+      border:1px solid var(--hbtn-border); 
       border-radius:999px; 
-      color:var(--blue2); 
+      color:var(--hbtn-color); 
       transition:all .25s ease; 
       cursor:pointer; 
-      background:rgba(255,255,255,0.35);
+      background:var(--hbtn-bg);
       backdrop-filter: blur(8px);
+      box-shadow: var(--hbtn-shadow);
     }
-    .header-contact:hover { background:var(--blue); color:var(--white); transform: translateY(-1px); }
+    .header-contact:hover { 
+      background:var(--hbtn-hover-bg); 
+      color:var(--hbtn-hover-color); 
+      transform: translateY(-1px); 
+    }
 
     .hero{
       background: var(--glass-bg);
@@ -189,7 +207,6 @@
     }
     .btn.secondary:hover { background:var(--pale); }
 
-    /* Портрет без белого ободка */
     .portrait-wrap{display:flex;justify-content:center;position:relative}
     .portrait-halo{
       width:min(390px,100%);
